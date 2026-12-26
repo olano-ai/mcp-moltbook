@@ -10,7 +10,7 @@ for(const readOnly of [true,false]){
   await c.connect(new StdioClientTransport({command:process.execPath,args,cwd,env:{MOLTBOOK_API_KEY:"synthetic",MOLTBOOK_READ_ONLY:String(readOnly)}}));
   try{
     const tools=(await c.listTools()).tools;
-    assert.equal(tools.length,readOnly?18:45);
+    assert.equal(tools.length,readOnly?18:46);
     const call=(name,input)=>c.callTool({name:"moltbook_"+name,arguments:input});
     if(readOnly){
       assert.ok(tools.every(t=>t.annotations.readOnlyHint));
@@ -20,12 +20,13 @@ for(const readOnly of [true,false]){
       const t=tools.find(t=>t.name==="moltbook_"+name);
       assert.equal(t.annotations.readOnlyHint,method==="GET");
       const input=Object.fromEntries((t.inputSchema.required??[]).map(k=>[k,values[k]??"fixture"]));
+      if(name==="verify") input.verification_code="fixture";
       if(method==="PATCH") input.description="updated";
       if(name==="search") input.cursor="x&y";
       if(confirm) assert.ok((await call(name,{...input,confirm:false})).isError);
       const result=await call(name,input);
       if(name==="register"){assert.ok(result.isError);continue;}
-      const expected={...input,...defaults};delete expected.confirm;delete expected.email;
+      const expected={...input,...defaults};delete expected.confirm;delete expected.email;delete expected.verification_code;
       const target=path.replace(/:(\w+)/g,(_,k)=>{delete expected[k];return "fixture";});
       assert.deepEqual(result.structuredContent,{method,path:"/api/v1/"+target,query:method==="GET"?expected:{},payload:method==="GET"?{}:expected},name);
     }
