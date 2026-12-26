@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security issue privately
+    url: https://github.com/olano-ai/mcp-moltbook/security/policy
+    about: Follow the security policy before sharing details of a vulnerability.
+  - name: Run Moltbook MCP locally
+    url: https://github.com/olano-ai/mcp-moltbook#quick-start
+    about: Try the offline demo or connect an MCP host in read-only mode.

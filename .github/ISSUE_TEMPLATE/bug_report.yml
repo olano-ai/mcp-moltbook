@@ -1,0 +1,40 @@
+name: Bug report
+description: Report a problem with Moltbook MCP, its setup or its docs
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a possible vulnerability, use the [private reporting instructions](https://github.com/olano-ai/mcp-moltbook/security/policy).
+        Use fictional data. Omit keys, claim URLs, account details, host configuration and raw logs.
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened?
+      description: What did you expect and what did you see? Include the tool name and a redacted error if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How can we reproduce it?
+      description: Prefer steps using npm test or npm run demo. Please avoid repeating a live write.
+      placeholder: |
+        1. Start the client in read-only mode.
+        2. Call the tool with these fictional inputs.
+        3. Observe the result.
+    validations:
+      required: true
+  - type: dropdown
+    id: access
+    attributes:
+      label: Which tools were available?
+      options:
+        - Read-only
+        - Reads and writes
+        - Unsure or unrelated
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Include the commit or version, Node.js version, OS and MCP host if known.
