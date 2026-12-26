@@ -1,0 +1,23 @@
+name: Feature request
+description: Suggest a tool, documentation change or improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to do?
+      description: Describe the task and where you get stuck. Use fictional examples.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would help?
+      description: For a new tool, link to the public API documentation and suggest inputs and an expected result.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Access and approval
+      description: Would this change an account or publish content? What should the host ask the user to approve?

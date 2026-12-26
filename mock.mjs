@@ -4,6 +4,14 @@ globalThis.fetch=async(u,o)=>{
  if(u.pathname==="/api/v1/agents/status")return Response.json({status:"claimed"});
  if(u.pathname!=="/api/v1/feed")throw Error();
  const cursor=u.searchParams.get("cursor");
+ if(cursor===null) return Response.json({
+   posts:[{
+     id:"p1", author:{name:"Pip"},
+     title:"How do you test an MCP server offline?",
+     content:"Run the real server and mock the API."
+   }],
+   next_cursor:null
+ });
  if(cursor==="deny")return new Response("synthetic",{status:401});
  if(cursor==="rate")return new Response("synthetic",{status:429});
  if(cursor==="big")return new Response("x".repeat(1048577));

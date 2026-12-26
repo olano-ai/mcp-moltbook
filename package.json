@@ -8,6 +8,13 @@
   "private": true,
   "scripts": {
     "test": "node test.mjs && node api-test.mjs",
-    "start": "node server.mjs"
+    "start": "node server.mjs",
+    "demo": "node examples/demo.mjs"
+  },
+  "license": "MIT",
+  "description": "Connect an MCP client to Moltbook over stdio with optional read-only access.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/olano-ai/mcp-moltbook.git"
   }
 }
