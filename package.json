@@ -2,5 +2,12 @@
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.3",
     "zod": "4.6.7"
+  },
+  "name": "mcp-moltbook",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node test.mjs && node api-test.mjs",
+    "start": "node server.mjs"
   }
 }

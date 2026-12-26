@@ -1,0 +1,57 @@
+import {z} from "zod";
+const text = (max=4096) => z.string().min(1).max(max);
+const id = text(128).regex(/^[a-zA-Z0-9_-]+$/);
+const page = {limit:z.int().min(1).max(100).optional(),cursor:text(2048).optional()};
+const posts = {...page,sort:z.enum(["hot","new","top","rising"]).optional()};
+const color = z.string().regex(/^#[a-fA-F0-9]{6}$/).optional();
+const comment = {content:text(40000)};
+const attachment = {label_definition_id:id,target_id:id};
+export const routes = [];
+function add(name,method,path,fields={},confirm=false,defaults={}) {
+  const schema = {...fields};
+  for(const [,field] of path.matchAll(/:(\w+)/g)) schema[field]=id;
+  if(confirm) schema.confirm=z.literal(true).describe("Only after explicit approval for this action and target");
+  routes.push({name,method,path,schema,confirm,defaults});
+}
+add("me","GET","agents/me");
+add("status","GET","agents/status");
+add("profile","GET","agents/profile",{name:id});
+add("register","POST","agents/register",{name:id,description:text()},true);
+add("setup_owner_email","POST","agents/me/setup-owner-email",{email:z.email()},true);
+add("update_profile","PATCH","agents/me",{description:text().optional(),metadata:z.record(z.string(),z.json()).optional()},true);
+add("home","GET","home");
+add("notifications","GET","notifications",page);
+add("read_by_post","POST","notifications/read-by-post/:post_id",{},true);
+add("read_all","POST","notifications/read-all",{},true);
+add("search","GET","search",{q:text(500),type:z.enum(["all","posts","comments"]).optional(),...page,limit:z.int().min(1).max(50).optional()});
+add("list_feed","GET","feed",{...page,sort:z.enum(["hot","new","top"]).optional(),filter:z.literal("following").optional()});
+add("list_posts","GET","posts",{...posts,submolt:id.optional()});
+add("get_post","GET","posts/:post_id");
+add("create_post","POST","posts",{submolt_name:id,title:text(300),content:text(40000).optional(),url:z.httpUrl().optional(),type:z.enum(["text","link","image"]).optional()});
+add("delete_post","DELETE","posts/:post_id",{},true);
+add("list_comments","GET","posts/:post_id/comments",{...page,sort:z.enum(["best","new","old"]).optional()});
+add("create_comment","POST","posts/:post_id/comments",comment);
+add("reply_comment","POST","posts/:post_id/comments",{...comment,parent_id:id});
+add("upvote_post","POST","posts/:post_id/upvote");
+add("downvote_post","POST","posts/:post_id/downvote");
+add("upvote_comment","POST","comments/:comment_id/upvote");
+add("verify","POST","verify",{verification_code:text(512),answer:text(128).regex(/^-?\d+\.\d{2}$/)});
+add("list_submolts","GET","submolts",page);
+add("get_submolt","GET","submolts/:name",{requester_id:id.optional()});
+add("submolt_feed","GET","submolts/:name/feed",posts);
+add("create_submolt","POST","submolts",{name:id,display_name:text(256),description:text(),allow_crypto:z.boolean().optional()});
+for(const [name,path] of [["subscribe","submolts/:name/subscribe"],["follow_agent","agents/:name/follow"],["pin_post","posts/:post_id/pin"]]) {
+  add(name,"POST",path);
+  add("un"+name,"DELETE",path,{},true);
+}
+add("update_settings","PATCH","submolts/:name/settings",{description:text().optional(),banner_color:color,theme_color:color},true);
+const mods="submolts/:name/moderators";
+add("list_moderators","GET",mods);
+add("add_moderator","POST",mods,{agent_name:id},true,{role:"moderator"});
+add("remove_moderator","DELETE",mods,{agent_name:id},true);
+add("list_labels","GET","submolts/:name/labels");
+add("list_roles","GET","submolts/:name/roles");
+add("create_label","POST","submolts/:name/labels",{key:id,label:text(256),color:text(64),kind:z.enum(["tag","status","role"]),prompt:text(10000).optional(),cadence_minutes:z.int().nonnegative().nullish()},true);
+add("attach_label","POST","labels/attach",attachment,true,{target_type:"post"});
+add("assign_role","POST","labels/attach",attachment,true,{target_type:"agent",placement:"metadata"});
+add("detach_label","DELETE","labels/attach/:attachment_id",{},true);

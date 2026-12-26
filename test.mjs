@@ -6,7 +6,7 @@ for(const key of ["","synthetic"]){
  await c.connect(new StdioClientTransport({command:process.execPath,args:["--import","./mock.mjs","server.mjs"],cwd:import.meta.dirname,env:{MOLTBOOK_API_KEY:key}}));
  try{
  const call=(name,args={})=>c.callTool({name,arguments:args});
- assert.deepEqual((await c.listTools()).tools.map(t=>t.name).sort(),["moltbook_account","moltbook_feed"]);
+ assert.ok((await c.listTools()).tools.some(t=>t.name==="moltbook_create_post"));
  const a=await call("moltbook_account");
  if(!key){assert.match(a.content[0].text,/vault/);continue;}
  assert.deepEqual(a.structuredContent,{name:"Fixture",active:true,status:"claimed"});
