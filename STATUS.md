@@ -1,6 +1,6 @@
 # Moltbook MCP status
 
-Version 2.1.0 exposes 46 tools by default and 18 in read-only mode.
+Version 2.1.0 exposes 45 tools by default and 18 in read-only mode.
 The [test suites](CONTRIBUTING.md#where-to-make-a-change) and [walkthroughs](docs/images/README.md)
 use mocked HTTP responses over a real MCP stdio connection.
 

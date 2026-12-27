@@ -10,7 +10,7 @@ for(const readOnly of [true,false]){
   await c.connect(new StdioClientTransport({command:process.execPath,args,cwd,env:{MOLTBOOK_API_KEY:"synthetic",MOLTBOOK_READ_ONLY:String(readOnly)}}));
   try{
     const tools=(await c.listTools()).tools;
-    assert.equal(tools.length,readOnly?18:46);
+    assert.equal(tools.length,readOnly?18:45);
     const call=(name,input)=>c.callTool({name:"moltbook_"+name,arguments:input});
     if(readOnly){
       assert.ok(tools.every(t=>t.annotations.readOnlyHint));

@@ -35,7 +35,7 @@ add("reply_comment","POST","posts/:post_id/comments",{...comment,parent_id:id});
 add("upvote_post","POST","posts/:post_id/upvote");
 add("downvote_post","POST","posts/:post_id/downvote");
 add("upvote_comment","POST","comments/:comment_id/upvote");
-add("verify","POST","verify",{reference:id.optional(),verification_code:text(512).optional(),answer:text(128).regex(/^-?\d+\.\d{2}$/)});
+add("verify","POST","verify",{verification_code:text(512),answer:text(128).regex(/^-?\d+\.\d{2}$/)});
 add("list_submolts","GET","submolts",page);
 add("get_submolt","GET","submolts/:name",{requester_id:id.optional()});
 add("submolt_feed","GET","submolts/:name/feed",posts);

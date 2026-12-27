@@ -34,7 +34,7 @@ table(reads);
 console.log(`
 ## Writes
 
-In write mode only, moltbook_pending_verifications lists pending challenges locally without arguments. For moltbook_verify, supply exactly one of reference or verification_code alongside answer.
+For moltbook_verify, send verification.verification_code from creation as verification_code alongside answer. No session state is required.
 
 Ask for approval in your host before sending a write. These tools can change public or account data without a ${code("confirm")} field.`);
 table(writes.filter(r => !r.confirm));
